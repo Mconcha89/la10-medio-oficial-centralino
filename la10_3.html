@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La 10 — Talleres Deportivos</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-deep: #0a2463;
+    --blue-mid: #1e4db7;
+    --blue-light: #3a7bd5;
+    --blue-pale: #e8f0fc;
+    --blue-ghost: #f4f7fe;
+    --white: #ffffff;
+    --ink: #0d1b3e;
+    --ink-soft: #4a5878;
+    --border: #d0daf0;
+    --radius: 12px;
+    --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blue-ghost);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .logo-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--blue-mid);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .logo-text {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .logo-pill {
+    background: var(--blue-pale);
+    color: var(--blue-mid);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+    width: 100%;
+    flex: 1;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    margin-bottom: 52px;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--blue-deep);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--blue-light);
+  }
+
+  .hero p {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    font-weight: 300;
+    max-width: 520px;
+    line-height: 1.6;
+  }
+
+  /* ── STEPS ── */
+  .steps {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  .step.active .step-num { background: var(--blue-mid); color: var(--white); }
+  .step.done .step-num { background: var(--blue-pale); color: var(--blue-mid); }
+
+  .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .step-sep {
+    width: 24px;
+    height: 1px;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+
+  /* ── SCHEDULE BUILDER ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .card-title {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue-mid);
+  }
+
+  .card-subtitle {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    font-weight: 300;
+    margin-top: 2px;
+  }
+
+  /* ── GRID ── */
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: 130px repeat(6, 1fr);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .grid-head {
+    padding: 12px 8px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+
+  .grid-head:last-child { border-right: none; }
+  .grid-head.day-head { background: var(--blue-ghost); }
+
+  .time-label {
+    padding: 0 14px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+    background: var(--blue-ghost);
+    min-height: 58px;
+  }
+
+  .time-label:last-child { border-bottom: none; }
+
+  .time-start {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .time-end {
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--ink-soft);
+    line-height: 1;
+  }
+
+  .grid-cell {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background var(--transition);
+    position: relative;
+    min-height: 58px;
+  }
+
+  .grid-cell:last-child { border-right: none; }
+
+  .grid-cell:hover { background: var(--blue-pale); }
+
+  .grid-cell.busy {
+    background: var(--blue-mid);
+    cursor: pointer;
+  }
+
+  .grid-cell.busy::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.15);
+  }
+
+  .grid-cell.busy:hover { background: #1640a0; }
+
+  /* last row cells */
+  .schedule-grid .grid-cell:nth-last-child(-n+7),
+  .schedule-grid .time-label:last-child {
+    border-bottom: none;
+  }
+
+  /* ── ACTIONS ── */
+  .actions {
+    padding: 20px 28px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all var(--transition);
+  }
+
+  .btn-primary {
+    background: var(--blue-mid);
+    color: var(--white);
+  }
+
+  .btn-primary:hover { background: var(--blue-deep); transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover { background: var(--blue-ghost); }
+
+  .busy-count {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin-left: auto;
+  }
+
+  .busy-count span { font-weight: 600; color: var(--blue-mid); }
+
+  /* ── RESULTS ── */
+  #results-section {
+    margin-top: 40px;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .results-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .results-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    color: var(--blue-deep);
+  }
+
+  .results-badge {
+    background: var(--blue-mid);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .taller-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    transition: all var(--transition);
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .taller-card:hover {
+    border-color: var(--blue-light);
+    box-shadow: 0 4px 24px rgba(30, 77, 183, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .taller-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .taller-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .taller-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+
+  .taller-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--blue-pale);
+    color: var(--blue-mid);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+    margin-top: 10px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 24px;
+    color: var(--ink-soft);
+  }
+
+  .empty-state svg { opacity: 0.25; margin-bottom: 16px; }
+  .empty-state h3 { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--ink); margin-bottom: 6px; }
+  .empty-state p { font-size: 0.875rem; font-weight: 300; }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding: 14px 28px;
+    border-top: 1px solid var(--border);
+    background: var(--blue-ghost);
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  .legend-box {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+
+  .legend-box.busy { background: var(--blue-mid); border-color: var(--blue-mid); }
+  .legend-box.free { background: var(--white); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 40px;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  footer span {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  .footer-brand {
+    font-family: 'DM Serif Display', serif;
+    color: var(--blue-mid);
+    font-size: 1rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-number">La 10</span>
+    <span class="logo-text">Talleres</span>
+  </div>
+  <span class="logo-pill">Período 2026-01</span>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Encuentra tus talleres <em>disponibles</em></h1>
+    <p>Marca los bloques en que tienes clases y te mostraremos todos los talleres deportivos a los que puedes asistir sin conflictos.</p>
+  </div>
+
+  <!-- Steps -->
+  <div class="steps">
+    <div class="step active">
+      <span class="step-num">1</span>
+      <span>Marca tus bloques ocupados</span>
+    </div>
+    <div class="step-sep"></div>
+    <div class="step">
+      <span class="step-num">2</span>
+      <span>Busca talleres disponibles</span>
+    </div>
+    <div class="step-sep"></div>
+    <div class="step">
+      <span class="step-num">3</span>
+      <span>Elige e inscríbete</span>
+    </div>
+  </div>
+
+  <!-- Schedule Builder -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Tu horario semanal</div>
+        <div class="card-subtitle">Haz clic en los bloques donde tienes clases para marcarlos</div>
+      </div>
+    </div>
+
+    <div class="schedule-grid" id="scheduleGrid">
+      <!-- JS renders this -->
+    </div>
+
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-box free"></div>
+        <span>Libre</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-box busy"></div>
+        <span>Ocupado (clase)</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="findTalleres()">Buscar talleres disponibles</button>
+      <button class="btn btn-ghost" onclick="clearAll()">Limpiar horario</button>
+      <span class="busy-count" id="busyCount"><span>0</span> bloques marcados</span>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div id="results-section" style="display:none;"></div>
+</main>
+
+<footer>
+  <span>Centro Deportivo — Universidad</span>
+  <span class="footer-brand">La 10</span>
+  <span>Talleres Período 2026-01</span>
+</footer>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+
+const DAYS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+
+const BLOCKS = [
+  { id:1, label:'08:15–09:35', start:'08:15', end:'09:35' },
+  { id:2, label:'09:45–11:05', start:'09:45', end:'11:05' },
+  { id:3, label:'11:15–12:35', start:'11:15', end:'12:35' },
+  { id:4, label:'12:45–14:05', start:'12:45', end:'14:05' },
+  { id:5, label:'14:15–15:35', start:'14:15', end:'15:35' },
+  { id:6, label:'15:45–17:05', start:'15:45', end:'17:05' },
+  { id:7, label:'17:15–18:35', start:'17:15', end:'18:35' },
+  { id:8, label:'18:50–20:10', start:'18:50', end:'20:10' },
+  { id:9, label:'20:15–21:35', start:'20:15', end:'21:35' },
+  { id:10,label:'21:40–23:00', start:'21:40', end:'23:00' },
+];
+
+// All workshops — each may appear multiple times for different days/times
+const TALLERES = [
+  { name:'Taller de judo',            days:['Martes','Jueves'],                         horario:'15:45 a 17:45', start:'15:45', end:'17:45', lugar:'Centro Deportivo' },
+  { name:'Entrenamiento funcional',    days:['Lunes'],                                   horario:'17:00–17:45 y 18:30–19:30', start:'17:00', end:'19:30', lugar:'Cancha 2, Centro Deportivo' },
+  { name:'Entrenamiento funcional',    days:['Martes'],                                  horario:'15:30–16:15 y 17:00–18:00', start:'15:30', end:'18:00', lugar:'Cancha 2, Centro Deportivo' },
+  { name:'Entrenamiento funcional',    days:['Miércoles'],                               horario:'17:00–17:45 y 18:30–19:30', start:'17:00', end:'19:30', lugar:'Cancha 2, Centro Deportivo' },
+  { name:'Entrenamiento funcional',    days:['Jueves'],                                  horario:'15:30–16:15 y 17:00–18:00', start:'15:30', end:'18:00', lugar:'Cancha 2, Centro Deportivo' },
+  { name:'Escalada',                   days:['Martes','Jueves'],                         horario:'12:00 a 15:00', start:'12:00', end:'15:00', lugar:'Muro Escalada, Centro Deportivo' },
+  { name:'Spinning',                   days:['Lunes','Martes','Miércoles','Jueves'],     horario:'14:15 a 15:00', start:'14:15', end:'15:00', lugar:'Sala Spinning' },
+  { name:'Pilates',                    days:['Lunes','Miércoles'],                       horario:'15:30 a 16:15', start:'15:30', end:'16:15', lugar:'Cancha 2, Centro Deportivo' },
+  { name:'Taller básquetbol',          days:['Lunes'],                                   horario:'16:30 a 18:30', start:'16:30', end:'18:30', lugar:'Centro Deportivo' },
+  { name:'Taller básquetbol',          days:['Viernes'],                                 horario:'17:30 a 19:00', start:'17:30', end:'19:00', lugar:'Centro Deportivo' },
+  { name:'Taller de futsal mixto',     days:['Viernes'],                                 horario:'16:00 a 17:00', start:'16:00', end:'17:00', lugar:'Cancha 2, Centro Deportivo' },
+  { name:'Taller de natación',         days:['Martes','Miércoles','Jueves'],             horario:'12:45 a 13:45', start:'12:45', end:'13:45', lugar:'Piscina, Centro Deportivo' },
+  { name:'Taller tenis de mesa',       days:['Lunes'],                                   horario:'19:30 a 21:00', start:'19:30', end:'21:00', lugar:'Cancha 2, Centro Deportivo' },
+  { name:'Taller tenis de mesa',       days:['Miércoles'],                               horario:'18:00 a 19:30', start:'18:00', end:'19:30', lugar:'Cancha 2, Centro Deportivo' },
+  { name:'Taller vóleibol femenino',   days:['Miércoles'],                               horario:'20:00 a 21:00', start:'20:00', end:'21:00', lugar:'Centro Deportivo' },
+  { name:'Taller vóleibol masculino',  days:['Miércoles'],                               horario:'17:00 a 19:00', start:'17:00', end:'19:00', lugar:'Centro Deportivo' },
+  { name:'Aikido',                     days:['Miércoles'],                               horario:'17:00 a 18:00', start:'17:00', end:'18:00', lugar:'Sala Multiuso, Centro Deportivo' },
+  { name:'Esgrima',                    days:['Martes'],                                  horario:'19:00 a 21:00', start:'19:00', end:'21:00', lugar:'Centro Deportivo' },
+  { name:'Esgrima',                    days:['Sábado'],                                  horario:'11:45 a 13:00', start:'11:45', end:'13:00', lugar:'Centro Deportivo' },
+  { name:'Gimnasia artística',         days:['Viernes'],                                 horario:'15:30 a 16:30', start:'15:30', end:'16:30', lugar:'Cancha 3, Centro Deportivo' },
+];
+
+// ── STATE ────────────────────────────────────────────────────────────────────
+// busy[dayIndex][blockIndex] = true/false
+let busy = {};
+DAYS.forEach((d, di) => {
+  busy[di] = {};
+  BLOCKS.forEach((b, bi) => { busy[di][bi] = false; });
+});
+
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+function timeToMin(t) {
+  const [h, m] = t.split(':').map(Number);
+  return h * 60 + m;
+}
+
+function blockOverlaps(blockStart, blockEnd, tallerStart, tallerEnd) {
+  return timeToMin(blockStart) < timeToMin(tallerEnd) &&
+         timeToMin(blockEnd)   > timeToMin(tallerStart);
+}
+
+// ── BUILD GRID ───────────────────────────────────────────────────────────────
+function buildGrid() {
+  const grid = document.getElementById('scheduleGrid');
+  grid.innerHTML = '';
+
+  // Header row
+  const cornerHead = document.createElement('div');
+  cornerHead.className = 'grid-head';
+  cornerHead.textContent = 'Horario';
+  grid.appendChild(cornerHead);
+
+  DAYS.forEach(d => {
+    const h = document.createElement('div');
+    h.className = 'grid-head day-head';
+    h.textContent = d.slice(0, 3).toUpperCase();
+    grid.appendChild(h);
+  });
+
+  // Data rows
+  BLOCKS.forEach((block, bi) => {
+    const timeEl = document.createElement('div');
+    timeEl.className = 'time-label';
+    timeEl.innerHTML = `<span class="time-start">${block.start}</span><span class="time-end">${block.end}</span>`;
+    grid.appendChild(timeEl);
+
+    DAYS.forEach((day, di) => {
+      const cell = document.createElement('div');
+      cell.className = 'grid-cell' + (busy[di][bi] ? ' busy' : '');
+      cell.title = `${day} ${block.label}`;
+      cell.onclick = () => toggleCell(di, bi);
+      grid.appendChild(cell);
+    });
+  });
+
+  updateCount();
+}
+
+function toggleCell(di, bi) {
+  busy[di][bi] = !busy[di][bi];
+  buildGrid();
+}
+
+function clearAll() {
+  DAYS.forEach((d, di) => BLOCKS.forEach((b, bi) => { busy[di][bi] = false; }));
+  buildGrid();
+  document.getElementById('results-section').style.display = 'none';
+}
+
+function updateCount() {
+  let count = 0;
+  DAYS.forEach((d, di) => BLOCKS.forEach((b, bi) => { if (busy[di][bi]) count++; }));
+  document.getElementById('busyCount').innerHTML = `<span>${count}</span> bloques marcados`;
+}
+
+// ── FIND TALLERES ─────────────────────────────────────────────────────────────
+function isTallerFree(taller) {
+  // For each day the taller runs, check if ANY busy block overlaps
+  for (const day of taller.days) {
+    const di = DAYS.indexOf(day);
+    if (di === -1) continue;
+    for (let bi = 0; bi < BLOCKS.length; bi++) {
+      if (!busy[di][bi]) continue;
+      const blk = BLOCKS[bi];
+      if (blockOverlaps(blk.start, blk.end, taller.start, taller.end)) {
+        return false; // conflict on at least one day
+      }
+    }
+  }
+  return true;
+}
+
+function findTalleres() {
+  const available = TALLERES.filter(isTallerFree);
+
+  // Deduplicate by name+horario+days
+  const seen = new Set();
+  const deduped = available.filter(t => {
+    const key = t.name + '|' + t.days.join(',') + '|' + t.horario;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+
+  const section = document.getElementById('results-section');
+  section.style.display = 'block';
+
+  if (deduped.length === 0) {
+    section.innerHTML = `
+      <div class="results-header">
+        <h2>Talleres disponibles</h2>
+        <span class="results-badge">0</span>
+      </div>
+      <div class="card">
+        <div class="empty-state">
+          <svg width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <h3>Sin disponibilidad</h3>
+          <p>Tu horario es muy cargado para los talleres disponibles. Prueba desmarcando algunos bloques.</p>
+        </div>
+      </div>`;
+    return;
+  }
+
+  section.innerHTML = `
+    <div class="results-header">
+      <h2>Talleres disponibles</h2>
+      <span class="results-badge">${deduped.length}</span>
+    </div>
+    <div class="results-grid" id="tallerGrid"></div>`;
+
+  const grid = document.getElementById('tallerGrid');
+
+  deduped.forEach((t, i) => {
+    const card = document.createElement('div');
+    card.className = 'taller-card';
+    card.style.animationDelay = (i * 0.05) + 's';
+    card.innerHTML = `
+      <div class="taller-name">${t.name}</div>
+      <div class="taller-meta">
+        <div class="taller-row">
+          <span class="taller-icon">📅</span>
+          <span>${t.days.join(', ')}</span>
+        </div>
+        <div class="taller-row">
+          <span class="taller-icon">🕐</span>
+          <span>${t.horario}</span>
+        </div>
+        <div class="taller-row">
+          <span class="taller-icon">📍</span>
+          <span>${t.lugar}</span>
+        </div>
+      </div>
+      <span class="tag">Disponible</span>
+    `;
+    grid.appendChild(card);
+  });
+
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+buildGrid();
+</script>
+</body>
+</html>
